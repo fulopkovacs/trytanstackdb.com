@@ -14,3 +14,17 @@ export function setInspectorOpen(open: boolean) {
 export function useIsInspectorOpen(): boolean {
   return useStore(inspectorOpenStore);
 }
+
+/**
+ * The drawer's height in pixels once someone has resized it, or `null` for
+ * the default height. Kept outside the drawer so it survives closing it.
+ */
+export const inspectorHeightStore = createStore<number | null>(null);
+
+export function setInspectorHeight(height: number | null) {
+  inspectorHeightStore.set(height);
+}
+
+export function useInspectorHeight(): number | null {
+  return useStore(inspectorHeightStore);
+}
